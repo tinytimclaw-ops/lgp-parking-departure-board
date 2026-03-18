@@ -37,13 +37,13 @@ function initializeBranding() {
   document.getElementById("airportNameCTA").textContent = airportName;
 }
 
-// Terminal Time
+// Terminal Time (GMT)
 function updateTerminalTime() {
   const now = new Date();
-  const hours = String(now.getHours()).padStart(2, '0');
-  const mins = String(now.getMinutes()).padStart(2, '0');
-  const secs = String(now.getSeconds()).padStart(2, '0');
-  document.getElementById("terminalTime").textContent = `${hours}:${mins}:${secs}`;
+  const hours = String(now.getUTCHours()).padStart(2, '0');
+  const mins = String(now.getUTCMinutes()).padStart(2, '0');
+  const secs = String(now.getUTCSeconds()).padStart(2, '0');
+  document.getElementById("terminalTime").textContent = `${hours}:${mins}:${secs} GMT`;
 }
 
 // Date helpers
