@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Airport Parking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Terminal Header -->
+  <header class="terminal-header">
+    <div class="terminal-logo">
+      <div class="logo-icon">P</div>
+      <div class="logo-text">
+        <span id="airportName">AIRPORT</span>
+        <span>PARKING</span>
+      </div>
+    </div>
+    <div class="terminal-time" id="terminalTime"></div>
+  </header>
+
+  <!-- Main Departure Board -->
+  <main class="departure-board">
+
+    <!-- Board Title -->
+    <div class="board-title">
+      <div class="title-wrapper">
+        <h1>DEPARTURES</h1>
+        <div class="status-indicator">
+          <span class="status-dot"></span>
+          <span class="status-text">READY FOR BOOKING</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Board Display -->
+    <div class="board-container">
+
+      <!-- Row 1: Drop-off Date -->
+      <div class="board-row" data-step="1">
+        <div class="row-label">DROP-OFF DATE</div>
+        <div class="flip-display" id="outDateDisplay">
+          <input type="date" id="outDate" class="hidden-input">
+          <div class="flip-content" data-placeholder="SELECT DATE"></div>
+        </div>
+        <div class="row-action">
+          <button class="flip-button" onclick="openDatePicker('outDate')">SELECT</button>
+        </div>
+      </div>
+
+      <!-- Row 2: Drop-off Time -->
+      <div class="board-row" data-step="2">
+        <div class="row-label">DROP-OFF TIME</div>
+        <div class="flip-display" id="outTimeDisplay">
+          <select id="outTime" class="hidden-input">
+            <option value="00:00">00:00</option>
+            <option value="01:00">01:00</option>
+            <option value="02:00">02:00</option>
+            <option value="03:00">03:00</option>
+            <option value="04:00">04:00</option>
+            <option value="05:00">05:00</option>
+            <option value="06:00" selected>06:00</option>
+            <option value="07:00">07:00</option>
+            <option value="08:00">08:00</option>
+            <option value="09:00">09:00</option>
+            <option value="10:00">10:00</option>
+            <option value="11:00">11:00</option>
+            <option value="12:00">12:00</option>
+            <option value="13:00">13:00</option>
+            <option value="14:00">14:00</option>
+            <option value="15:00">15:00</option>
+            <option value="16:00">16:00</option>
+            <option value="17:00">17:00</option>
+            <option value="18:00">18:00</option>
+            <option value="19:00">19:00</option>
+            <option value="20:00">20:00</option>
+            <option value="21:00">21:00</option>
+            <option value="22:00">22:00</option>
+            <option value="23:00">23:00</option>
+          </select>
+          <div class="flip-content" data-placeholder="06:00"></div>
+        </div>
+        <div class="row-action">
+          <button class="flip-button" onclick="openTimePicker('outTime')">SELECT</button>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="board-divider">
+        <span>ARRIVALS</span>
+      </div>
+
+      <!-- Row 3: Collection Date -->
+      <div class="board-row" data-step="3">
+        <div class="row-label">COLLECTION DATE</div>
+        <div class="flip-display" id="inDateDisplay">
+          <input type="date" id="inDate" class="hidden-input">
+          <div class="flip-content" data-placeholder="SELECT DATE"></div>
+        </div>
+        <div class="row-action">
+          <button class="flip-button" onclick="openDatePicker('inDate')">SELECT</button>
+        </div>
+      </div>
+
+      <!-- Row 4: Collection Time -->
+      <div class="board-row" data-step="4">
+        <div class="row-label">COLLECTION TIME</div>
+        <div class="flip-display" id="inTimeDisplay">
+          <select id="inTime" class="hidden-input">
+            <option value="00:00">00:00</option>
+            <option value="01:00">01:00</option>
+            <option value="02:00">02:00</option>
+            <option value="03:00">03:00</option>
+            <option value="04:00">04:00</option>
+            <option value="05:00">05:00</option>
+            <option value="06:00">06:00</option>
+            <option value="07:00">07:00</option>
+            <option value="08:00">08:00</option>
+            <option value="09:00">09:00</option>
+            <option value="10:00">10:00</option>
+            <option value="11:00">11:00</option>
+            <option value="12:00" selected>12:00</option>
+            <option value="13:00">13:00</option>
+            <option value="14:00">14:00</option>
+            <option value="15:00">15:00</option>
+            <option value="16:00">16:00</option>
+            <option value="17:00">17:00</option>
+            <option value="18:00">18:00</option>
+            <option value="19:00">19:00</option>
+            <option value="20:00">20:00</option>
+            <option value="21:00">21:00</option>
+            <option value="22:00">22:00</option>
+            <option value="23:00">23:00</option>
+          </select>
+          <div class="flip-content" data-placeholder="12:00"></div>
+        </div>
+        <div class="row-action">
+          <button class="flip-button" onclick="openTimePicker('inTime')">SELECT</button>
+        </div>
+      </div>
+
+      <!-- Row 5: Flight (Optional) -->
+      <div class="board-row" data-step="5">
+        <div class="row-label">FLIGHT NUMBER</div>
+        <div class="flip-display" id="flightDisplay">
+          <div class="flip-content optional" data-placeholder="OPTIONAL - SKIP">
+            <span class="optional-badge">OPTIONAL</span>
+          </div>
+        </div>
+        <div class="row-action">
+          <button class="flip-button secondary" onclick="skipFlight()">SKIP</button>
+          <button class="flip-button" onclick="selectFlight()">SELECT</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Call to Action -->
+    <div class="board-cta">
+      <button class="search-button" id="searchButton" onclick="submitSearch()">
+        <span class="button-text">SEARCH PARKING</span>
+        <span class="button-icon">→</span>
+      </button>
+      <p class="cta-subtext">Save up to 60% on <span id="airportNameCTA">airport</span> parking</p>
+    </div>
+
+  </main>
+
+  <!-- Flight Selection Modal -->
+  <div class="modal" id="flightModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>SELECT FLIGHT</h2>
+        <button class="modal-close" onclick="closeFlightModal()">×</button>
+      </div>
+
+      <div class="modal-steps">
+        <div class="modal-step active" id="destinationStep">
+          <h3>Where are you flying to?</h3>
+          <div id="destinationLoading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Loading destinations...</p>
+          </div>
+          <div id="destinationList" class="destination-grid"></div>
+        </div>
+
+        <div class="modal-step" id="flightStep">
+          <button class="back-button" onclick="backToDestinations()">← Back</button>
+          <h3 id="flightStepTitle">Select your flight</h3>
+          <div id="flightLoading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Loading flights...</p>
+          </div>
+          <div id="flightList" class="flight-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background effects -->
+  <div class="grid-overlay"></div>
+  <div class="scan-line"></div>
+
+</body>
+</html>
